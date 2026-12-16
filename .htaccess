@@ -1,0 +1,16 @@
+RewriteEngine On
+RewriteBase /sifora/
+
+# Halaman utama folder -> front controller
+RewriteRule ^$ public/index.php [L]
+
+# Aset statis langsung dilayani dari folder public/
+RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+# File/folder yang benar-benar ada (mis. public/...) tidak diubah
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Semua request lain diteruskan ke front controller
+RewriteRule ^ public/index.php [QSA,L]
